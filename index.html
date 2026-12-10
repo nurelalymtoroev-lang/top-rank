@@ -1,1 +1,87 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOP RANK</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;background:#141f37}
+.logo{font-size:30px;font-weight:bold;color:#f5c451}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:#141f37;border:1px solid #293957;border-radius:15px;padding:18px;margin:15px 0}
+h2{color:#f5c451}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;background:#0b1428;color:white;border:1px solid #394968;border-radius:9px;font-size:16px}
+button{background:#f5c451;color:#111;border:0;border-radius:9px;padding:13px 17px;font-weight:bold;font-size:15px;margin:5px 0}
+.small{color:#aab5ca;font-size:13px}
+.question{border-top:1px solid #394968;padding-top:15px;margin-top:15px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🏆 TOP RANK</div>
+<p>Насколько хорошо ты меня знаешь?</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Создание моей викторины</h2>
+<p>Добавь свои 40 вопросов и отметь правильные ответы.</p>
+<div id="editor"></div>
+<button onclick="saveQuiz()">Сохранить все 40 вопросов</button>
+<p id="message" class="small"></p>
+</section>
+
+<section class="card">
+<h2>Предпросмотр викторины</h2>
+<p>Участие — 5 сом.</p>
+<p>Игрок сможет выбрать 20, 30 или 40 вопросов.</p>
+</section>
+</main>
+
+<script>
+const editor=document.getElementById("editor");
+
+for(let i=1;i<=40;i++){
+ const block=document.createElement("div");
+ block.className="question";
+ block.innerHTML=`
+ <h3>Вопрос ${i}</h3>
+ <input id="q${i}" placeholder="Напиши свой вопрос">
+ <input id="a${i}1" placeholder="Ответ 1">
+ <input id="a${i}2" placeholder="Ответ 2">
+ <input id="a${i}3" placeholder="Ответ 3">
+ <input id="a${i}4" placeholder="Ответ 4">
+ <select id="correct${i}">
+ <option value="0">Правильный ответ — 1</option>
+ <option value="1">Правильный ответ — 2</option>
+ <option value="2">Правильный ответ — 3</option>
+ <option value="3">Правильный ответ — 4</option>
+ </select>`;
+ editor.appendChild(block);
+}
+
+function saveQuiz(){
+ let data=[];
+ for(let i=1;i<=40;i++){
+  let question=document.getElementById("q"+i).value.trim();
+  let answers=[1,2,3,4].map(n=>document.getElementById("a"+i+n).value.trim());
+  let correct=Number(document.getElementById("correct"+i).value);
+  if(!question||answers.some(a=>!a)){
+   alert("Заполни вопрос "+i+" и все четыре ответа.");
+   document.getElementById("q"+i).scrollIntoView();
+   return;
+  }
+  data.push({question,answers,correct});
+ }
+ localStorage.setItem("topRankMyQuiz",JSON.stringify(data));
+ document.getElementById("message").textContent="Все 40 вопросов сохранены на этом устройстве!";
+ alert("Викторина сохранена!");
+}
+</script>
+</body>
+</html>
+
