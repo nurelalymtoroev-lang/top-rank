@@ -80,7 +80,38 @@ function saveQuiz(){
  localStorage.setItem("topRankMyQuiz",JSON.stringify(data));
  document.getElementById("message").textContent="Все 40 вопросов сохранены на этом устройстве!";
  alert("Викторина сохранена!");
+} function restoreQuiz(){
+  const saved = localStorage.getItem("topRankMyQuiz");
+
+  if(!saved){
+    alert("Сохранённые вопросы не найдены.");
+    return;
+  }
+
+  try {
+    const data = JSON.parse(saved);
+
+    data.forEach((item,index)=>{
+      const i=index+1;
+      document.getElementById("q"+i).value=item.question;
+
+      item.answers.forEach((answer,j)=>{
+        document.getElementById("a"+i+(j+1)).value=answer;
+      });
+
+      document.getElementById("correct"+i).value=String(item.correct);
+    });
+
+    alert("Восстановлено вопросов: "+data.length);
+  } catch(e) {
+    alert("Ошибка чтения сохранённых вопросов.");
+  }
 }
+
+const restoreButton=document.createElement("button");
+restoreButton.textContent="Восстановить мои 40 вопросов";
+restoreButton.onclick=restoreQuiz;
+document.getElementById("editor").before(restoreButton);
 </script> 
 </body>
 </html>
